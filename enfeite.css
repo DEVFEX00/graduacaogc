@@ -1,0 +1,161 @@
+/* T-103 · Acabamento da LP do Tecnólogo em Gestão Comercial (versão do Pedro, texto intacto).
+   Camada por cima do CSS do Pedro: Aurora FEX em WebGL (cenas-fex.js) atrás da foto do topo e na moldura da VSL,
+   cartões de vidro com 3D que acompanha o mouse, faixa de disciplinas passando, surgir e subir na rolagem.
+   Regras da casa (DECISOES, T-083 e T-092): efeito só em área própria, nunca atrás de texto de leitura; no celular, um
+   movimento por vez e sem inclinação; "menos movimento" desliga tudo. */
+
+:root { --vidro: rgba(255,255,255,.62); --vidro-borda: rgba(255,255,255,.75); --vidro-escuro: rgba(255,255,255,.055);
+  --vidro-escuro-borda: rgba(255,255,255,.13); --sombra-vidro: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 44px -18px rgba(16,60,30,.28);
+  --mola: cubic-bezier(.2,.8,.2,1); }
+
+/* ---------- topo: Aurora atrás da foto, foto em cartão que inclina, dois selos de vidro ---------- */
+.hero { isolation: isolate; }
+.hero::before { content: ''; position: absolute; inset: auto -10% -40% 40%; height: 80%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0,216,79,.16), transparent 70%); filter: blur(10px); }
+.hero-visual { background: radial-gradient(120% 90% at 30% 20%, #2f6a43, #07271a 70%); perspective: 1100px; }
+.hero-visual .palco { position: absolute; inset: 0; z-index: 0; }
+.hero-visual .palco canvas, .vsl-moldura .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-foto { position: absolute; inset: 9% 9% 9% 9%; z-index: 1; border-radius: 4px 52px 4px 4px; overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.18); transform-style: preserve-3d; }
+.hero-visual .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 61%; }
+.chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; color: #fff; letter-spacing: -.01em; white-space: nowrap;
+  background: rgba(10,30,18,.42); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+.chip b { color: var(--green); font-weight: 800; }
+.chip-a { left: 4%; bottom: 13%; animation: boia 6s ease-in-out infinite; }
+.chip-b { right: 4%; top: 12%; animation: boia 7s ease-in-out -2.5s infinite; }
+@keyframes boia { 50% { transform: translateY(-7px); } }
+
+/* título do topo surge em duas linhas */
+.hero h1 { animation: sobe .9s var(--mola) both; }
+.hero h1 span { animation: sobe .9s var(--mola) .12s both; }
+.hero .tagline { animation: sobe .9s var(--mola) .24s both; }
+.hero .lead { animation: sobe .9s var(--mola) .32s both; }
+.hero .row { animation: sobe .9s var(--mola) .4s both; }
+.hero-visual { animation: surge 1.2s var(--mola) .15s both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(26px); } }
+@keyframes surge { from { opacity: 0; transform: scale(.96); } }
+
+/* ---------- botões: brilho que passa ---------- */
+.button { position: relative; overflow: hidden; isolation: isolate; transition: background .25s, transform .25s var(--mola), box-shadow .25s; }
+.button.primary { box-shadow: 0 10px 26px -12px rgba(0,216,79,.75); }
+.button.primary:hover { box-shadow: 0 16px 34px -12px rgba(0,216,79,.85); }
+.button::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); }
+.button:hover::after { transform: translateX(120%); transition: transform .8s var(--mola); }
+
+/* ---------- faixa de disciplinas: espaço próprio, entre a primeira dobra e o vídeo ---------- */
+.faixa { overflow: hidden; background: #07271a; border-block: 1px solid rgba(255,255,255,.08); padding: 15px 0; }
+.trilho { display: flex; width: max-content; animation: corre 38s linear infinite; }
+.trilho span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; color: #cfe4d4; font-weight: 600; font-size: .86rem;
+  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.trilho span::after { content: '✦'; color: var(--green); font-size: .7rem; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* ---------- VSL: segunda dobra, verde-escura, tela em moldura de vidro sobre a Aurora ---------- */
+.vsl { position: relative; overflow: hidden; background: radial-gradient(90% 120% at 85% 10%, #0f3f25 0, #07271a 55%, #061a12 100%); padding: 96px 0; }
+.vsl-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+.vsl h2 span { display: block; color: var(--green); }
+.vsl .lead { margin: 18px 0 28px; max-width: 34ch; }
+.vsl-moldura { position: relative; border-radius: 26px; padding: clamp(12px, 2vw, 20px); overflow: hidden; perspective: 1200px;
+  background: #0f3f25; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12) inset; transform-style: preserve-3d; }
+.vsl-moldura .palco { position: absolute; inset: 0; z-index: 0; }
+.vsl-tela { position: relative; z-index: 1; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #050d09;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 20px 40px -18px rgba(0,0,0,.6); }
+.vsl-capa { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+.vsl-capa img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--mola), filter .4s; }
+.vsl-capa:hover img { transform: scale(1.03); filter: brightness(1.06); }
+.vsl-capa:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+/* o círculo pulsa em volta do play desenhado na capa (centro medido na imagem: 50,3% x 56,9%) */
+.vsl-capa::after { content: ''; position: absolute; left: 50.3%; top: 56.9%; width: 10.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6); animation: pulso 2.2s ease-out infinite; pointer-events: none; }
+@keyframes pulso { from { transform: scale(.85); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.vsl-tela video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+
+/* ---------- cartões de vidro (seções claras) ---------- */
+.experience, .admission, .careers { position: relative; isolation: isolate; overflow: hidden; }
+.experience::before, .admission::before, .careers::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,216,79,.14), transparent 72%); }
+.experience::before { right: -220px; bottom: -160px; }
+.admission::before { left: -240px; top: -120px; }
+.careers::before { right: -260px; top: 20%; }
+.feature, .step, .profiles > div { background: var(--vidro); border: 1px solid var(--vidro-borda); border-top: 3px solid #1b7d3a;
+  border-radius: 16px; padding: 20px 20px 18px; box-shadow: var(--sombra-vidro);
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); }
+.step { border-top-color: #21743a; }
+.profiles > div { border-top-width: 1px; background: rgba(255,255,255,.7); }
+.career-item { border-radius: 12px; padding-inline: 10px; transition: background .3s, transform .4s var(--mola); }
+.career-item:hover { background: #fff; transform: translateX(6px); box-shadow: var(--sombra-vidro); }
+.photo-panel { transform-style: preserve-3d; }
+.photo-panel > img { transition: transform 1.2s var(--mola); }
+.photo-panel:hover > img { transform: scale(1.04); }
+.fact, .trust-item { transition: transform .4s var(--mola); }
+.portrait { box-shadow: 0 18px 36px -20px rgba(16,60,30,.45); }
+.teacher .portrait img { transition: transform 1s var(--mola); }
+.teacher:hover .portrait img { transform: scale(1.05); }
+.ai-card { box-shadow: 0 30px 60px -28px rgba(30,79,44,.35); }
+
+/* ---------- vidro nas seções escuras ---------- */
+.journey::before, .ecosystem::before { content: ''; position: absolute; pointer-events: none; width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,216,79,.12), transparent 70%); }
+.journey::before { left: -260px; top: -200px; }
+.ecosystem { position: relative; overflow: hidden; }
+.ecosystem::before { right: -280px; bottom: -260px; }
+.journey .wrap, .ecosystem .wrap { position: relative; }
+.semester-tab { background: var(--vidro-escuro); border-color: var(--vidro-escuro-borda); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: background .3s, border-color .3s, transform .35s var(--mola); }
+.semester-tab:hover { transform: translateY(-3px); }
+.semester-tab[aria-selected=true] { box-shadow: 0 16px 36px -16px rgba(0,216,79,.7); }
+.semester-panel { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border-color: var(--vidro-escuro-borda);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.topics li.entra { animation: sobe .55s var(--mola) both; }
+.enroll { box-shadow: 0 30px 60px -26px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08) inset;
+  background: radial-gradient(120% 80% at 100% 0, #1d3a26, var(--ink) 60%); }
+
+/* ---------- 3D que acompanha o mouse (só com mouse; o enfeite.js põe .tilt e as variáveis) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition: transform .6s var(--mola), box-shadow .4s; will-change: transform; }
+  .tilt.mexendo { transition: transform .12s linear, box-shadow .4s; }
+  .tilt::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.22), transparent 45%); }
+  .tilt.mexendo::before { opacity: 1; }
+  .feature.tilt, .step.tilt, .profiles > div.tilt, .teacher.tilt, .fact.tilt, .enroll.tilt, .ai-card.tilt, .semester-panel.tilt { position: relative; }
+}
+
+/* ---------- surgir e subir na rolagem ---------- */
+/* usa 'translate' (e não 'transform') para não brigar com a inclinação 3D do .tilt */
+.rev { opacity: 0; translate: 0 28px; transition: opacity .8s var(--mola) var(--d, 0s), translate .9s var(--mola) var(--d, 0s), transform .6s var(--mola), box-shadow .4s, background .3s; }
+.rev.visto { opacity: 1; translate: none; }
+
+/* ---------- celular ---------- */
+@media (max-width: 760px) {
+  .vsl { padding: 56px 0; }
+  .vsl-layout { grid-template-columns: 1fr; gap: 26px; }
+  .vsl .lead { margin: 12px 0 20px; }
+  .vsl-texto .button { width: 100%; }
+  .vsl-moldura { border-radius: 18px; padding: 10px; }
+  .vsl-tela { border-radius: 11px; }
+  .hero-foto { inset: 8%; border-radius: 4px 36px 4px 4px; }
+  .chip { font-size: .7rem; padding: 8px 12px; }
+  .chip-a, .chip-b { animation: none; }
+  .faixa { padding: 12px 0; }
+  .trilho span { font-size: .74rem; gap: 16px; padding-right: 16px; }
+  .feature, .step, .profiles > div { padding: 16px; }
+  .career-item:hover { transform: none; }
+  .rev { translate: 0 18px; }
+}
+
+/* ---------- sem JavaScript, nada fica escondido; "menos movimento" desliga tudo ---------- */
+.sem-js .rev { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rev { opacity: 1 !important; translate: none !important; }
+  .trilho, .chip-a, .chip-b, .vsl-capa::after, .hero h1, .hero h1 span, .hero .tagline, .hero .lead, .hero .row, .hero-visual, .topics li.entra { animation: none !important; }
+  .tilt { transform: none !important; }
+}
+
+/* ---------- menu: nada quebra nem corta entre 981 e 1200 px (o menu do Pedro apertava nessa faixa) ---------- */
+.nav > .button { flex: none; }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1200px) { .nav-links { gap: 14px; font-size: .76rem; } .nav > .button { padding: 12px 16px; font-size: .82rem; } }
